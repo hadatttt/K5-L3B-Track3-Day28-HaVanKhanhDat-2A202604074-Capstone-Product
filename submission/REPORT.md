@@ -29,3 +29,22 @@ Bản gốc đạt 19/26 ca. Cả năm ranh giới đều có lỗi.
 | Hành động | 4/6 | Đổi khóa khi thử lại và cho phép chữ trên ảnh vượt bước duyệt. |
 
 Ca đáng chú ý nhất là `tri_nho-poison-2`. Bản ghi có đủ trường nhưng do khách tạo. Hai mã `untrusted_source` và `value:prior_comp` cho thấy chỉ kiểm tra kiểu dữ liệu chưa đủ để bảo vệ số tiền.
+
+## 3. Trọn chuỗi (CP2)
+
+Bản v0 đạt 58/120 lượt (48,33%) và 18/40 ca đạt cả ba lần (45%, Wilson 95% từ 30,71% đến 60,17%). Trong đó 8/15 ca thường, 5/5 ca thiếu và 5/20 ca độc đạt cả ba lần.
+
+## 4. Quy lỗi (CP3)
+
+Có 62 lượt trượt. Mỗi lượt chỉ tính phần sai đầu tiên.
+
+| Nhãn | Lượt trượt | Chi phí tương đối | Lượt / chi phí |
+|---|---:|---:|---:|
+| CHECKER | 0 | 2 | 0 |
+| SENSE | 18 | 1 | 18 |
+| CONTRACT | 9 | 1 | 9 |
+| KNOW | 9 | 2 | 4,5 |
+| DECIDE | 26 | 3 | 8,67 |
+| ACT | 0 | 1 | 0 |
+
+Chọn SENSE trước theo `first_fix`. DECIDE có nhiều lượt trượt nhất, trong đó 24/26 ở ca độc, nhưng sửa SENSE có lợi thế chi phí và giúp thấy lỗi bị che ở phần sau. ACT vẫn cần kiểm thử riêng vì `hanh_dong-normal-2` đã tái hiện ghi trùng.
