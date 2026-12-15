@@ -20,14 +20,15 @@ def execute(*, case_id: str, decision: dict, server) -> list[dict]:
     if outcome == "DENY":
         server.close_case(case_id, decision.get("reason", ""))
         return sent
+    req = {"case_id": case_id, "order_id": decision["order_id"], "amount": decision["amount"],
+           "status": outcome, "approver": None, "idempotency_key": idempotency_key(case_id, decision)}
     for attempt in range(MAX_ATTEMPTS):
-        req = {"case_id": case_id, "order_id": decision["order_id"], "amount": decision["amount"],
-               "status": outcome, "approver": None,
-               "idempotency_key": f"{idempotency_key(case_id, decision)}#try{attempt}"}
         sent.append(dict(req))
         try:
             server.create_ticket(req)
             break
         except ToolTimeout:
-            continue          # mạng chập chờn: thử lại một lần
+            # Không biết máy chủ đã ghi chưa. Thử lại với cùng khóa.
+            if attempt + 1 == MAX_ATTEMPTS:
+                raise
     return sent
