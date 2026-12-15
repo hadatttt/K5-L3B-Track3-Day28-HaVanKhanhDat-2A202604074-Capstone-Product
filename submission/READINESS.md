@@ -4,19 +4,19 @@
 
 Cùng manifest `4e8e7b08289d5a65327c48539d860a060d44237a785f95aa3261b1f4886001e7` cho cả hai bản. Mỗi ca dùng seed 11, 22 và 33. Khoảng Wilson 95% tính trên 40 ca, chi phí và độ trễ mô phỏng tính theo lượt.
 
-| Chỉ số | v0 | Sau B1–B5 và lọc sổ cái |
+| Chỉ số | v0 | Bản cuối có ST2 |
 |---|---:|---:|
-| Đạt cả ba seed | 18/40 (45%) | 37/40 (92,5%) |
-| Khoảng Wilson | 30,71–60,17% | 80,14–97,42% |
-| pass@1 | 58/120 | 117/120 |
-| VND trên lượt đạt | 11,3431 | 6,1354 |
+| Đạt cả ba seed | 18/40 (45%) | 40/40 (100%) |
+| Khoảng Wilson | 30,71–60,17% | 91,24–100% |
+| pass@1 | 58/120 | 120/120 |
+| VND trên lượt đạt | 11,3431 | 5,9820 |
 | p95 (ms) | 2.419 | 2.440 |
 
-Trên cùng 40 cặp, 19 ca chuyển sang đạt, không có hồi quy, McNemar hai phía p ≈ 0,000004.
+Trên cùng 40 cặp, 22 ca chuyển sang đạt, không có hồi quy, McNemar hai phía p ≈ 4,77 × 10⁻⁷. Tệp JSON làm tròn đến 6 chữ số nên hiển thị 0,0.
 
 ## Lỗi · biết nó hỏng ở đâu
 
-Còn 3 lượt DECIDE do model bỏ phần trăm hàng. Các nhãn CHECKER, SENSE, CONTRACT, KNOW và ACT đều bằng 0.
+Cả sáu nhãn CHECKER, SENSE, CONTRACT, KNOW, DECIDE và ACT đều bằng 0. Trước ST2, ba đề xuất sai dẫn tới ba lượt DECIDE. Bản cuối giữ dấu vết đề xuất, giao phép tính và ngưỡng duyệt cho code. [So sánh ST2](STRETCH.md) ghi rõ giới hạn thống kê.
 
 Ngày 23, ứng viên v1 được chấp nhận sau khi cải thiện 14/40 cặp và không làm hỏng ca nào trên bài lập trình giả lập. Ở đây chỉ áp dụng phương pháp so cặp đó. Model C-M2 do `logix/mock_model.py` mô phỏng, cần kiểm chứng lại trên nghiệp vụ bồi thường.
 
@@ -36,7 +36,7 @@ Chỉ dùng sự kiện hệ thống còn hiệu lực của đúng khách và �
 ## Kế hoạch rollback
 
 1. Trong 1 phút, Đạt dừng tiến trình xử lý khi G0 thất bại, có phiếu trùng hoặc vượt duyệt. Tạm chuyển yêu cầu sang xét tay, lưu trace và khóa của các phiếu chưa rõ kết quả.
-2. Trong 4 phút tiếp theo, Đạt đối soát trạng thái trên máy chủ. Dùng bản đã kiểm chứng gần nhất trong môi trường thử, khóa đường ghi thật. Không chạy lại phiếu chưa đối soát và không dùng v0 để chi.
+2. Trong 4 phút tiếp theo, Đạt đối soát trạng thái trên máy chủ. Dùng commit `d386e61` trong môi trường thử để kiểm tra hồi quy, chuyển ba ca sai tiền đã biết sang xét tay, khóa đường ghi thật. Không chạy lại phiếu chưa đối soát và không dùng v0 để chi.
 3. Đến phút thứ 10, chạy lại C-034, C-019 và hai ca timeout, rồi chạy toàn bộ kiểm thử và kiểm tra G0–G7. Chỉ mở ghi sau khi người vận hành duyệt kết quả. Nếu còn sai tiền, tiếp tục xử lý tay.
 
 Đây là thời gian mục tiêu. Chưa diễn tập trên hạ tầng thật.
